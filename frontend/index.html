@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F3D3E">
+  <title data-i18n="site.title">Cambodia Travel Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300..700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/map-data.js"></script>
+  <script defer src="js/map.js"></script>
+  <script defer src="js/home.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="accessibility.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-i18n-aria-label="nav.home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="images/cambodia-travel-mark.svg" alt="" loading="eager" decoding="async">
+        </span>
+        <span data-i18n="site.brand">Cambodia Travel</span>
+      </a>
+      <button class="menu-button" type="button" data-i18n-aria-label="nav.open" aria-expanded="false">
+        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="menu-icon-bars" d="M4 7h16M4 12h16M4 17h16"></path>
+          <path class="menu-icon-close" d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+      <nav class="nav-menu" data-i18n-aria-label="nav.main">
+        <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
+        <a href="destinations.html" data-i18n="nav.destinations">Destinations</a>
+        <a href="guides.html" data-i18n="nav.guides">Guides</a>
+        <a href="booking.html" data-i18n="nav.booking">My booking</a>
+        <a href="account.html" data-i18n="nav.account">Account</a>
+        <span class="favorite-nav">
+          <a href="destinations.html?favorites=1" data-i18n="nav.favorites">Favorites</a>
+          <span class="favorite-count" aria-live="polite" data-i18n-aria-label="home.favoriteCount">0</span>
+        </span>
+        <div class="language-toggle" role="group" data-i18n-aria-label="lang.choose">
+          <button type="button" data-lang="en" aria-pressed="true" data-i18n="lang.en">EN</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-lang="km" aria-pressed="false" data-i18n="lang.km">ខ្មែរ</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide is-active" data-title-key="home.caption.angkor" data-place-key="home.place.siemReap" data-category="temple">
+          <img src="images/angkor-wat.jpg" alt="" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-slide" data-title-key="home.caption.bayon" data-place-key="home.place.siemReap" data-category="temple">
+          <img src="images/bayon.jpg" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="hero-slide" data-title-key="home.caption.taProhm" data-place-key="home.place.siemReap" data-category="temple">
+          <img src="images/ta-prohm.jpg" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="hero-slide" data-title-key="home.caption.phnomKulen" data-place-key="home.place.siemReap" data-category="waterfall">
+          <img src="images/phnom-kulen.jpg" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="hero-kicker"><span class="hero-kicker-dot"></span><span data-i18n="home.hero.kicker">Your Cambodia story starts here</span></p>
+        <h1 id="hero-title" class="word-reveal" data-i18n="home.hero.title">Discover the Kingdom of Wonder</h1>
+        <p class="hero-subtitle" data-i18n="home.hero.subtitle">Explore temples, coastlines, waterfalls, and living culture across Cambodia.</p>
+        <form class="search-bar" id="hero-search" role="search">
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <label for="search-input" data-i18n="home.search.destination">Destination</label>
+            <input id="search-input" name="search" type="search" data-i18n-placeholder="home.search.placeholder" placeholder="Search Angkor, beach, lake..." autocomplete="off">
+          </div>
+          <div class="province-field">
+            <span class="search-icon" aria-hidden="true">⌖</span>
+            <label for="province-select" data-i18n="home.search.province">Province</label>
+            <select id="province-select" name="province">
+              <option value="" data-i18n="home.search.allProvinces">All provinces</option>
+            </select>
+          </div>
+          <button class="button button-coral search-submit" type="submit">
+            <span data-i18n="home.search.submit">Explore places</span><span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+      <div class="hero-bottom container">
+        <p class="hero-caption" aria-live="polite">
+          <span class="hero-caption-title" data-i18n="home.caption.angkor">Angkor at first light</span>
+          <span class="hero-caption-place" data-i18n="home.place.siemReap">Siem Reap</span>
+        </p>
+        <div class="hero-controls" role="group" data-i18n-aria-label="home.slideshow.controls">
+          <button class="hero-arrow" type="button" data-direction="-1" data-i18n-aria-label="home.slideshow.previous">←</button>
+          <div class="hero-dots" role="group" data-i18n-aria-label="home.slideshow.choose"></div>
+          <button class="hero-arrow" type="button" data-direction="1" data-i18n-aria-label="home.slideshow.next">→</button>
+          <button class="hero-pause" type="button" data-i18n-aria-label="home.slideshow.pause" aria-pressed="false">Ⅱ</button>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#explore" data-i18n-aria-label="home.scroll"><span data-i18n="home.scroll">Scroll to explore</span></a>
+    </section>
+
+    <section class="welcome-strip" data-i18n-aria-label="home.welcome.label">
+      <div class="container welcome-inner">
+        <p><span class="welcome-mark" aria-hidden="true">✦</span> <span data-i18n="home.welcome.text">A little wonder is closer than you think.</span></p>
+        <a href="#explore"><span data-i18n="home.welcome.link">Find your place</span> <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section class="map-section" id="province-map" aria-labelledby="province-map-title">
+      <div class="container">
+        <div class="map-intro">
+          <p class="section-eyebrow" data-i18n="map.eyebrow">Explore by province</p>
+          <h2 id="province-map-title" data-i18n="map.title">Find your next stop on the map</h2>
+          <p data-i18n="map.subtitle">Choose a province to discover its places and local guides.</p>
+        </div>
+        <div class="map-explorer">
+          <div class="map-canvas">
+            <a class="skip-map-link" href="#province-alternatives" data-i18n="map.skip">Skip the map</a>
+            <svg id="cambodia-map" viewBox="0 0 800 700" role="group" data-i18n-aria-label="map.ariaLabel"></svg>
+            <div class="map-tooltip" id="province-map-tooltip" role="tooltip" aria-hidden="true"></div>
+            <p class="map-note">
+              <span data-i18n="map.boundaryCreditPrefix">Province boundaries:</span>
+              <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer" data-i18n="map.boundaryCreditGeo">geoBoundaries</a>
+              ·
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" data-i18n="map.boundaryCreditOsm">© OpenStreetMap contributors</a>
+              ·
+              <span data-i18n="map.boundaryLicense">ODbL 1.0</span>
+            </p>
+            <div class="map-status" id="province-map-status" role="status" aria-live="polite"></div>
+          </div>
+          <button class="map-backdrop" id="province-map-backdrop" type="button" data-i18n-aria-label="map.panel.close" hidden></button>
+          <aside class="map-panel" id="province-map-panel" aria-labelledby="province-map-panel-title" tabindex="-1">
+            <div class="map-panel-heading">
+              <div>
+                <p class="section-eyebrow" data-i18n="map.panel.eyebrow">Your next destination</p>
+                <h3 id="province-map-panel-title" data-i18n="map.panel.emptyTitle">Choose a province</h3>
+                <p id="province-map-counts" class="map-panel-counts" data-i18n="map.panel.emptyText">Explore places and guides around Cambodia.</p>
+              </div>
+              <button class="map-panel-close" id="province-map-close" type="button" data-i18n-aria-label="map.panel.close">×</button>
+            </div>
+            <div class="map-featured" id="province-map-featured" aria-live="polite"></div>
+            <div class="map-panel-actions">
+              <a class="button button-primary" id="province-map-explore" href="province.html" data-i18n="map.panel.explore">Explore all places</a>
+              <a class="button button-secondary" id="province-map-guides" href="province.html#guides" data-i18n="map.panel.guides">Find a guide</a>
+              <button class="button button-ghost" id="province-map-reset" type="button" data-i18n="map.panel.reset">Reset map</button>
+            </div>
+          </aside>
+        </div>
+        <div class="map-alternatives" id="province-alternatives">
+          <label for="province-map-select" data-i18n="map.selectLabel">Choose a province</label>
+          <select id="province-map-select">
+            <option value="" data-i18n="map.selectPlaceholder">Select a province</option>
+          </select>
+          <div class="province-chip-grid" id="province-chip-grid" role="group" data-i18n-aria-label="map.chipGroup"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explore-section" id="explore" aria-labelledby="results-title">
+      <div class="container">
+        <div class="explore-intro">
+          <p class="section-eyebrow" data-i18n="home.explore.eyebrow">Make it your own</p>
+          <h2 data-i18n="home.explore.title">Find your kind of Cambodia</h2>
+          <p data-i18n="home.explore.subtitle">Pick a feeling, follow a path, and let the next stop surprise you.</p>
+        </div>
+        <div class="filter-panel">
+          <div class="category-chips" data-i18n-aria-label="home.filter.categories"></div>
+          <div class="filter-actions">
+            <label class="sort-field" for="sort-select">
+              <span data-i18n="home.filter.sort">Sort</span>
+              <select id="sort-select">
+                <option value="rating" data-i18n="home.filter.topRated">Top rated</option>
+                <option value="name" data-i18n="home.filter.nameAZ">Name A-Z</option>
+              </select>
+            </label>
+            <button class="toggle-button" id="favorites-toggle" type="button" aria-pressed="false" data-i18n="home.filter.favoritesOnly">Favorites only</button>
+          </div>
+        </div>
+
+        <div class="results-heading">
+          <h2 id="results-title" data-i18n="home.results.title">Places to fall for</h2>
+          <p class="results-count" id="results-count" aria-live="polite" data-i18n="home.results.loading">Loading destinations...</p>
+        </div>
+        <div class="destination-grid" id="destination-grid" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <section class="stats-strip" data-i18n-aria-label="home.stats.label">
+      <div class="container stats-grid">
+        <div class="stat"><strong data-stat="destinations">0</strong><span data-i18n="home.stats.places">Places to discover</span></div>
+        <div class="stat"><strong data-stat="provinces">0</strong><span data-i18n="home.stats.provinces">Provinces to wander</span></div>
+        <div class="stat"><strong data-stat="reviews">0</strong><span data-i18n="home.stats.reviews">Traveler stories</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="footer-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 45C260 5 480 75 760 36c270-38 470 18 680-20v54H0z"></path>
+    </svg>
+    <div class="container footer-content">
+      <div>
+        <a class="footer-brand" href="index.html" data-i18n="footer.brand">Cambodia, a little closer.</a>
+        <p data-i18n="footer.description">Discover Cambodia with local insight.</p>
+      </div>
+      <div class="footer-links">
+        <a href="destinations.html" data-i18n="nav.destinations">Destinations</a>
+        <a href="admin.html" class="footer-staff-link" data-i18n="footer.staff">Staff sign-in</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F3D3E">
+  <title data-i18n="auth.title">Your travel account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300..700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/account.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="accessibility.skip">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-i18n-aria-label="nav.home">
+        <span class="brand-mark" aria-hidden="true"><img src="images/cambodia-travel-mark.svg" alt="" loading="eager" decoding="async"></span>
+        <span data-i18n="site.brand">Cambodia Travel</span>
+      </a>
+      <button class="menu-button" type="button" data-i18n-aria-label="nav.open" aria-expanded="false">
+        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="menu-icon-bars" d="M4 7h16M4 12h16M4 17h16"></path>
+          <path class="menu-icon-close" d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+      <nav class="nav-menu" data-i18n-aria-label="nav.main">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="destinations.html" data-i18n="nav.destinations">Destinations</a>
+        <a href="guides.html" data-i18n="nav.guides">Guides</a>
+        <a href="booking.html" data-i18n="nav.booking">My booking</a>
+        <a href="account.html" aria-current="page" data-i18n="nav.account">Account</a>
+        <span class="favorite-nav">
+          <a href="destinations.html?favorites=1" data-i18n="nav.favorites">Favorites</a>
+          <span class="favorite-count" aria-live="polite" data-i18n-aria-label="home.favoriteCount">0</span>
+        </span>
+        <div class="language-toggle" role="group" data-i18n-aria-label="lang.choose">
+          <button type="button" data-lang="en" aria-pressed="true" data-i18n="lang.en">EN</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-lang="km" aria-pressed="false" data-i18n="lang.km">ខ្មែរ</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="account-page">
+    <div class="container account-container">
+      <section id="account-auth" class="account-auth-card" aria-labelledby="account-title">
+        <div class="account-auth-heading">
+          <p class="account-eyebrow" data-i18n="booking.eyebrow">Your trip, made personal</p>
+          <h1 id="account-title" data-i18n="auth.title">Your travel account</h1>
+          <p id="account-intro" data-i18n="auth.intro">Create an account to send booking requests and keep your bookings together.</p>
+        </div>
+        <div id="account-auth-tabs" class="account-auth-tabs" role="group" data-i18n-aria-label="auth.title">
+          <button class="button button-secondary is-selected" id="account-show-login" type="button" data-i18n="auth.signIn">Sign in</button>
+          <button class="button button-secondary" id="account-show-register" type="button" data-i18n="auth.createAccount">Create account</button>
+        </div>
+        <p id="account-guide-note" class="account-note" data-i18n="auth.guideNote" hidden></p>
+        <form id="account-login-form" class="account-form" novalidate>
+          <div class="form-field">
+            <label for="login-email" data-i18n="auth.email">Email address</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254">
+          </div>
+          <div class="form-field">
+            <label for="login-password" data-i18n="auth.password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+          </div>
+          <button class="button button-coral" id="account-login-button" type="submit" data-i18n="auth.signIn">Sign in</button>
+        </form>
+        <form id="account-register-form" class="account-form" novalidate hidden>
+          <div class="form-field">
+            <label for="register-name" data-i18n="auth.displayName">Your name</label>
+            <input id="register-name" name="display_name" type="text" autocomplete="name" required maxlength="100">
+          </div>
+          <div class="form-field">
+            <label for="register-phone" data-i18n="auth.phone">Phone number</label>
+            <input id="register-phone" name="customer_phone" type="tel" autocomplete="tel" required maxlength="30">
+          </div>
+          <div class="form-field">
+            <label for="register-email" data-i18n="auth.email">Email address</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </div>
+          <div class="form-field">
+            <label for="register-password" data-i18n="auth.password">Password</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="account-password-help">
+            <span class="form-help" id="account-password-help" data-i18n="auth.passwordHelp">Use at least 12 characters. Keep your password private.</span>
+          </div>
+          <button class="button button-coral" id="account-register-button" type="submit" data-i18n="auth.createAccount">Create account</button>
+          <p class="account-note" data-i18n="auth.noEmailVerification">Email is used as your sign-in name; this demo does not verify email addresses.</p>
+          <p class="account-note" data-i18n="auth.identityDisclaimer">Creating an account does not verify anyone’s real-world identity. Confirm guide details before arranging direct payment.</p>
+        </form>
+        <p id="account-auth-message" class="account-message" role="status" aria-live="polite"></p>
+        <a id="guide-sign-in-link" class="account-guide-link" href="account.html?role=guide" data-i18n="auth.guideSignIn">Guide sign-in</a>
+      </section>
+
+      <section id="customer-dashboard" class="account-dashboard" hidden aria-labelledby="customer-dashboard-title">
+        <header class="account-dashboard-heading">
+          <div>
+            <p class="account-eyebrow" data-i18n="auth.customerDashboard">Your account</p>
+            <h1 id="customer-dashboard-title"></h1>
+          </div>
+          <button class="button button-secondary" id="account-sign-out" type="button" data-i18n="auth.signOut">Sign out</button>
+        </header>
+        <section class="account-panel" id="customer-bookings-panel" aria-labelledby="customer-bookings-title">
+          <h2 id="customer-bookings-title" data-i18n="auth.myBookings">Your booking requests</h2>
+          <div id="customer-bookings" class="account-booking-list" aria-live="polite"></div>
+        </section>
+        <form id="customer-password-form" class="account-panel account-password-form" novalidate>
+          <h2 data-i18n="auth.changePassword">Change password</h2>
+          <p id="customer-password-required" class="account-note" data-i18n="auth.passwordChangeRequired" hidden></p>
+          <div class="form-field">
+            <label for="customer-current-password" data-i18n="auth.currentPassword">Temporary or current password</label>
+            <input id="customer-current-password" name="current_password" type="password" autocomplete="current-password" required maxlength="128">
+          </div>
+          <div class="form-field">
+            <label for="customer-new-password" data-i18n="auth.newPassword">New password (at least 12 characters)</label>
+            <input id="customer-new-password" name="new_password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+          </div>
+          <button class="button button-secondary" type="submit" data-i18n="auth.changePassword">Change password</button>
+          <p class="account-message" id="customer-password-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <a class="footer-brand" href="index.html" data-i18n="footer.brand">Cambodia, a little closer.</a>
+        <p data-i18n="footer.description">Discover Cambodia with local insight.</p>
+      </div>
+      <div class="footer-links">
+        <a href="admin.html" class="footer-staff-link" data-i18n="footer.staff">Staff sign-in</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
