@@ -1,0 +1,138 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: var(--sand);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+html[lang="km"] body {
+  font-size: 1.06em;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  flex: 0 0 auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+select {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button,
+a,
+.card,
+.card-body,
+.card-link,
+.badge,
+.chip,
+.form-field {
+  overflow-wrap: anywhere;
+}
+
+html[lang="km"] h1,
+html[lang="km"] h2,
+html[lang="km"] h3,
+html[lang="km"] h4,
+html[lang="km"] button,
+html[lang="km"] .badge,
+html[lang="km"] .category-badge,
+html[lang="km"] .category-chip {
+  letter-spacing: normal;
+  text-transform: none;
+  font-style: normal;
+}
+
+html[lang="km"] .admin-table th,
+html[lang="km"] .hero-kicker,
+html[lang="km"] .section-eyebrow,
+html[lang="km"] .search-field label,
+html[lang="km"] .province-field label,
+html[lang="km"] .scroll-cue,
+html[lang="km"] .hero-caption-place {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+html[lang="km"] .stars {
+  letter-spacing: normal;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -100px;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0 12px 12px;
+  background: var(--white);
+  color: var(--jungle);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+

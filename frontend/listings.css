@@ -1,0 +1,127 @@
+.directory-page {
+  min-height: 65vh;
+  background: #f7f6f1;
+}
+
+.directory-hero {
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+  background:
+    radial-gradient(ellipse at 86% 10%, rgba(224, 165, 38, 0.18), transparent 25rem),
+    linear-gradient(135deg, #e8f2ed, #f8f2e6);
+}
+
+.directory-hero--guides {
+  background:
+    radial-gradient(ellipse at 86% 10%, rgba(27, 127, 107, 0.12), transparent 25rem),
+    linear-gradient(135deg, #e9f1eb, #f3efe3);
+}
+
+.directory-hero-content {
+  max-width: 860px;
+}
+
+.directory-hero h1 {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--jungle);
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1.08;
+}
+
+.directory-hero-content > p:last-child {
+  max-width: 58ch;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.directory-content {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.directory-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-3);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid rgba(15, 61, 62, 0.08);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.directory-filters .form-field {
+  min-width: 0;
+}
+
+.directory-filters input,
+.directory-filters select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  padding: 0.65rem 0.8rem;
+}
+
+.directory-favorites {
+  min-height: 48px;
+}
+
+.directory-categories {
+  margin-block: var(--space-4);
+}
+
+.directory-pagination {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.directory-pagination p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.directory-guide-grid {
+  align-items: stretch;
+}
+
+.directory-guide-grid .guide-card {
+  height: 100%;
+}
+
+.directory-guide-grid .guide-bio {
+  overflow-wrap: anywhere;
+}
+
+.guide-availability-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (min-width: 768px) {
+  .directory-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .directory-filters--guides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .directory-filters {
+    grid-template-columns: minmax(240px, 1.5fr) minmax(190px, 1fr) minmax(170px, 0.8fr) auto;
+  }
+
+  .directory-filters--guides {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F3D3E">
+  <title data-i18n="site.title">Cambodia Local Travel Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300..700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/nav-account.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/province.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="accessibility.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-i18n-aria-label="nav.home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="images/cambodia-travel-mark.svg" alt="" loading="eager" decoding="async">
+        </span>
+        <span data-i18n="site.brand">Cambodia Travel</span>
+      </a>
+      <div class="header-actions">
+        <a class="nav-account-link nav-account-link--mobile is-sign-in" href="account.html" data-account-nav>
+          <span class="nav-account-avatar" data-account-avatar aria-hidden="true" hidden></span>
+          <span class="nav-account-label" data-account-label data-i18n="nav.signIn">Sign in</span>
+        </a>
+        <button class="menu-button" type="button" data-i18n-aria-label="nav.open" aria-expanded="false">
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path class="menu-icon-bars" d="M4 7h16M4 12h16M4 17h16"></path>
+            <path class="menu-icon-close" d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="nav-menu" data-i18n-aria-label="nav.main">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="destinations.html" aria-current="page" data-i18n="nav.destinations">Destinations</a>
+        <a href="guides.html" data-i18n="nav.guides">Guides</a>
+        <a href="booking.html" data-i18n="nav.booking">My booking</a>
+        <a class="nav-account-link is-sign-in" href="account.html" data-account-nav>
+          <span class="nav-account-avatar" data-account-avatar aria-hidden="true" hidden></span>
+          <span class="nav-account-label" data-account-label data-i18n="nav.signIn">Sign in</span>
+        </a>
+        <span class="favorite-nav">
+          <a href="favorites.html">
+            <span data-i18n="nav.favorites">Favorites</span>
+            <span class="favorite-count" aria-live="polite" data-i18n-aria-label="home.favoriteCount" hidden>0</span>
+          </a>
+        </span>
+        <div class="language-toggle" role="group" data-i18n-aria-label="lang.choose">
+          <button type="button" data-lang="en" aria-pressed="true" data-i18n="lang.en">EN</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-lang="km" aria-pressed="false" data-i18n="lang.km">ខ្មែរ</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="province-banner" aria-labelledby="province-heading">
+      <img class="province-banner-image" id="province-banner-image" alt="" decoding="async" fetchpriority="high" hidden>
+      <div class="container province-banner-content">
+        <nav class="breadcrumb" data-i18n-aria-label="details.breadcrumb">
+          <a href="index.html" data-i18n="details.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <span id="province-breadcrumb-name" data-i18n="province.loading">Loading province...</span>
+        </nav>
+        <p class="province-kicker" data-i18n="province.kicker">Explore this region</p>
+        <h1 id="province-heading" data-i18n="province.loading">Loading province...</h1>
+        <div class="province-facts" id="province-facts" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="province-destinations" aria-labelledby="province-destinations-heading">
+      <div class="container">
+        <div class="results-heading">
+          <h2 id="province-destinations-heading" data-i18n="province.destinations">Places to visit</h2>
+          <p id="province-results-count" role="status" aria-live="polite" data-i18n="province.loadingPlaces">Loading places...</p>
+        </div>
+
+        <form class="province-toolbar" id="province-filter-form" role="search">
+          <div class="province-search-field">
+            <label for="province-search" data-i18n="province.searchLabel">Search in this province</label>
+            <div class="province-search-controls">
+              <input id="province-search" name="search" type="search" autocomplete="off" data-i18n-placeholder="province.searchPlaceholder" placeholder="Search places in this province...">
+              <button class="button button-coral" type="submit" data-i18n="province.searchButton">Search</button>
+            </div>
+          </div>
+          <div class="province-category-field">
+            <span class="province-filter-label" data-i18n="province.categoryFilter">Filter by category</span>
+            <div class="category-chips category-chips--province" id="province-category-chips" role="group" data-i18n-aria-label="province.categoryFilter"></div>
+          </div>
+          <label class="province-sort-field" for="province-sort">
+            <span data-i18n="province.sortLabel">Sort places</span>
+            <select id="province-sort" name="sort">
+              <option value="rating" data-i18n="province.sortRating">Top rated</option>
+              <option value="name" data-i18n="province.sortName">Name A-Z</option>
+            </select>
+          </label>
+        </form>
+
+        <div class="destination-grid province-destination-grid" id="province-destination-grid" aria-live="polite" aria-busy="true"></div>
+        <div class="province-pagination">
+          <div id="province-load-more-status" role="status" aria-live="polite"></div>
+          <button class="button province-load-more" id="province-load-more" type="button" data-i18n="province.loadMore" hidden>Load more places</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="province-guides" id="guides" aria-labelledby="province-guides-heading">
+      <div class="container">
+        <div class="results-heading">
+          <div>
+            <h2 id="province-guides-heading" data-i18n="province.guidesHeading">Local guides</h2>
+            <p data-i18n="province.guidesIntro">Meet fictional demo guides and compare their group prices.</p>
+          </div>
+          <p id="province-guides-count" role="status" aria-live="polite"></p>
+        </div>
+        <div class="province-guide-filters">
+          <label class="form-field" for="province-guide-date">
+            <span data-i18n="province.guideDate">Check availability for a date</span>
+            <input id="province-guide-date" type="date">
+          </label>
+          <label class="form-field" for="province-guide-session">
+            <span data-i18n="province.guideSession">Session</span>
+            <select id="province-guide-session">
+              <option value="full_day" data-i18n="session.full_day">Full day</option>
+              <option value="morning" data-i18n="session.morning">Morning</option>
+              <option value="afternoon" data-i18n="session.afternoon">Afternoon</option>
+            </select>
+          </label>
+          <label class="form-field" for="province-guide-language">
+            <span data-i18n="province.guideLanguage">Language</span>
+            <select id="province-guide-language">
+              <option value="" data-i18n="guide.allLanguages">All languages</option>
+              <option value="km" data-i18n="guide.language.km">Khmer</option>
+              <option value="en" data-i18n="guide.language.en">English</option>
+              <option value="zh" data-i18n="guide.language.zh">Chinese</option>
+              <option value="fr" data-i18n="guide.language.fr">French</option>
+              <option value="ja" data-i18n="guide.language.ja">Japanese</option>
+              <option value="ko" data-i18n="guide.language.ko">Korean</option>
+              <option value="th" data-i18n="guide.language.th">Thai</option>
+              <option value="vi" data-i18n="guide.language.vi">Vietnamese</option>
+            </select>
+          </label>
+          <label class="form-field" for="province-guide-sort">
+            <span data-i18n="province.guideSort">Sort guides</span>
+            <select id="province-guide-sort">
+              <option value="name" data-i18n="province.guideSortName">Name</option>
+              <option value="price" data-i18n="province.guideSortPrice">Price</option>
+              <option value="experience" data-i18n="province.guideSortExperience">Experience</option>
+            </select>
+          </label>
+        </div>
+        <p id="province-guide-selection-status" class="guide-selection-status" role="status" aria-live="polite"></p>
+        <div class="guide-grid" id="province-guide-grid" aria-live="polite" aria-busy="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <a class="footer-brand" href="index.html" data-i18n="footer.brand">Cambodia, a little closer.</a>
+        <p data-i18n="footer.description">Discover Cambodia with local insight.</p>
+      </div>
+      <div class="footer-links">
+        <a href="destinations.html" data-i18n="nav.destinations">Destinations</a>
+        <a href="admin.html" class="footer-staff-link" data-i18n="footer.staff">Staff sign-in</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
